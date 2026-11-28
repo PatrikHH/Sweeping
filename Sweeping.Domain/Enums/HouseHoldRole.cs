@@ -1,4 +1,4 @@
-﻿namespace Sweeping.Domain.Enums.HouseholdRole;
+﻿namespace Sweeping.Domain.Enums;
 
 public enum HouseholdRole : byte
 {

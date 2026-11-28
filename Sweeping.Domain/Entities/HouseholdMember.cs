@@ -1,4 +1,4 @@
-﻿using Sweeping.Domain.Enums.HouseholdRole;
+﻿using Sweeping.Domain.Enums;
 
 namespace Sweeping.Domain.Entities;
 public class HouseholdMember

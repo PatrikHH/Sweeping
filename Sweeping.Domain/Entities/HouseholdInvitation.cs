@@ -1,5 +1,5 @@
-﻿
-using Sweeping.Domain.Enums;
+﻿using Sweeping.Domain.Enums;
+using System.ComponentModel.DataAnnotations;
 
 namespace Sweeping.Domain.Entities;
 
@@ -9,8 +9,10 @@ public class HouseholdInvitation
 
     public Guid HouseholdId { get; set; }
 
+    [MaxLength(320)]
     public string Email { get; set; } = string.Empty;
 
+    [MaxLength(128)]
     public string TokenHash { get; set; } = string.Empty;
 
     public Guid InvitedByUserId { get; set; }

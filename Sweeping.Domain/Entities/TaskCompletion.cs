@@ -14,6 +14,4 @@ public class TaskCompletion
     public string? Note { get; set; }
 
     public CleaningTask? Task { get; set; } = null;
-
-    public ApplicationUser? CompletedByUser { get; set; } = null;
 }

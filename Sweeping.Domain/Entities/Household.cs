@@ -1,9 +1,12 @@
-﻿namespace Sweeping.Domain.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Sweeping.Domain.Entities;
 
 public class Household
 {
     public Guid HouseholdId { get; set; }
 
+    [MaxLength(100)]
     public string Name { get; set; } = null!;
 
     public Guid CreatedByUserId { get; set; }
@@ -11,8 +14,6 @@ public class Household
     public DateTime CreatedAt { get; set; }
 
     public bool IsDeleted { get; set; }
-
-    public ApplicationUser? CreatedByUser { get; set; } = null;
 
     public ICollection<HouseholdMember> Members { get; set; } = [];
 

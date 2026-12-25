@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Sweeping.Application\Sweeping.Application.csproj" />
     <ProjectReference Include="..\Sweeping.Domain\Sweeping.Domain.csproj" />
   </ItemGroup>
 

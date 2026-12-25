@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Sweeping.Application.Services;
 using Sweeping.Infrastructure.Identity;
+using Sweeping.Infrastructure.Services;
 using Sweeping.Interface.Persistence;
 
 namespace Sweeping.API;
@@ -17,6 +19,7 @@ public class Program
             .AddRoles<IdentityRole<Guid>>()
             .AddEntityFrameworkStores<ApplicationDbContext>()
             .AddDefaultTokenProviders();
+        builder.Services.AddScoped<ICleaningTaskService, CleaningTaskService>();
         builder.Services.AddControllers();
         builder.Services.AddOpenApi();
 

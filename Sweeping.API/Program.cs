@@ -1,9 +1,10 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Sweeping.API.Exceptions;
 using Sweeping.Application.Services;
 using Sweeping.Infrastructure.Identity;
+using Sweeping.Infrastructure.Persistence;
 using Sweeping.Infrastructure.Services;
-using Sweeping.Interface.Persistence;
 
 namespace Sweeping.API;
 
@@ -22,13 +23,14 @@ public class Program
         builder.Services.AddScoped<ICleaningTaskService, CleaningTaskService>();
         builder.Services.AddControllers();
         builder.Services.AddOpenApi();
-
+        builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+        builder.Services.AddProblemDetails();
         var app = builder.Build();
         if (app.Environment.IsDevelopment())
         {
             app.MapOpenApi();
         }
-
+        app.UseExceptionHandler();
         app.UseHttpsRedirection();
         app.UseAuthorization();
         app.MapControllers();

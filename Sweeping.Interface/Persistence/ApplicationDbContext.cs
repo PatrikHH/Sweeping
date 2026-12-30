@@ -3,9 +3,9 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Sweeping.Domain.Entities;
 
-namespace Sweeping.Interface.Persistence;
+namespace Sweeping.Infrastructure.Persistence;
 
-public class ApplicationDbContext : IdentityDbContext<Infrastructure.Identity.ApplicationUser, IdentityRole<Guid>, Guid>
+public class ApplicationDbContext : IdentityDbContext<Identity.ApplicationUser, IdentityRole<Guid>, Guid>
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
     {
